@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이선혜 포트폴리오</title>
+<meta name="claude:search" content="한 페이지짜리 백엔드 개발자 포트폴리오 양식입니다. 자기소개, 일하는 방식, 기술 스택, 프로젝트, 자격증과 수상, 경력 타임라인, 연락처 순서로 스크롤하며 읽습니다. 파스텔 핑크와 라벤더 색에 물결 모양 머리말과 꼬리말이 있는 가운데 정렬 디자인이며, 요구사항이 서비스 구조로 이어지는 그림이 첫 화면에 있습니다. GitHub Pages용 개인 웹사이트, 이력 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c1720);--ink:light-dark(#333333,#f1e9ef);--mute:light-dark(#555555,#cbbcc8);--soft:light-dark(#f6e4f2,#2b2030);--zone:light-dark(#fdf5fa,#231a26);--line:light-dark(#f0d6e6,#3d2e3d);--pk:#ff9acc;--pk2:light-dark(#d1559a,#ffb3d9);--b1:#f7c1e3;--b2:#f9a8c4;--lav:#bcbcf2;--fill:light-dark(#fff7cc,#3a3210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+img{max-width:100%}
+a{color:var(--pk2)}
+a:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+h1,h2,h3{line-height:1.2;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:8px;text-align:center;color:var(--ink)}
+h3{font-size:20px;font-weight:700}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{color:var(--mute);max-width:62ch;margin:0 auto 28px;text-align:center}
+hr.d{border:0;border-top:1px solid var(--line);max-width:1240px;margin:0 auto}
+.fill{background:var(--fill);border:1.5px dashed #c9a400;border-radius:4px;padding:1px 6px;color:var(--ink)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--b1)}
+nav .wrap{display:flex;gap:6px 22px;align-items:center;padding:0 max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav b{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-right:auto;padding:14px 0;color:var(--mute)}
+nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:14px 2px;flex:none}
+nav a:hover{color:var(--pk2)}
+#top{background:var(--soft);color:var(--mute);text-align:center;padding-bottom:0;position:relative}
+#top .wrap{display:grid;justify-items:center;gap:8px}
+.name{font:600 clamp(40px,6vw,64px)/1.05 "Space Grotesk",sans-serif;color:light-dark(#555,#f1e9ef);animation:fi 1.2s ease-out}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.role{font-size:16px;color:var(--mute)}
+#top h1{font-size:clamp(24px,3.4vw,36px);line-height:1.4;font-weight:700;margin:18px 0 10px;color:var(--ink)}
+#top p{margin:0 auto 10px;max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--bg);color:var(--mute);text-decoration:none;font-weight:500;border:1.5px solid var(--b2)}
+.cta a.on{background:var(--b2);color:#fff;border-color:var(--b2)}
+svg.hero{width:min(100%,560px);height:auto;display:block;margin-top:18px}
+svg.wave{display:block;width:100%;height:clamp(50px,8vw,110px)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;padding-top:clamp(28px,4vw,48px)}
+.facts div{padding:6px 4px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:600 clamp(30px,4vw,44px)/1.1 "Space Grotesk",sans-serif;color:var(--pk2)}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.facts div:nth-child(2){border-right:0}}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.about blockquote{margin:0;font-size:clamp(20px,2.2vw,25px);font-weight:700;line-height:1.5;border-left:4px solid var(--pk);padding-left:18px}
+.about p{margin:0 0 14px;color:var(--mute)}
+.ways{display:grid;border-top:2px solid var(--b2)}
+.ways div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ways b{color:var(--pk2)}
+.ways small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.zone{background:var(--zone)}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;text-align:center}
+.stack section{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stack h3{font-size:15px;color:var(--mute);font-weight:500;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.chips span{font:600 13px/1 "Space Grotesk","Noto Sans KR",sans-serif;padding:6px 9px;border-radius:3px;background:var(--b1);color:#5b3a4f}
+.chips span.k{background:var(--b2);color:#fff;text-shadow:0 0 2px #c0507f}
+.chips span.l{background:var(--lav);color:#33335e}
+.proj{display:grid;gap:22px}
+article{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+@media(max-width:860px){article{grid-template-columns:minmax(0,1fr)}}
+.shot{background:var(--soft);display:grid;place-items:center;min-height:230px;padding:18px;text-align:center;color:var(--mute)}
+.shot .fill{display:block;padding:40px 16px;width:100%}
+article .body{padding:clamp(18px,2.4vw,30px)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:14px;margin:6px 0 14px}
+.meta b{color:var(--ink);font-weight:500}
+article p{color:var(--mute)}
+article ul{margin:8px 0 14px;padding-left:1.1em}
+article li{margin:4px 0}
+article li::marker{color:var(--pk)}
+.prize{display:inline-block;background:var(--b1);color:#5b3a4f;font-size:14px;padding:3px 10px;border-radius:3px;margin:0 6px 6px 0;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.mini section{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.mini p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.certs{display:grid;gap:0 28px}
+.certs div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.certs span{color:var(--mute);font:500 14px "Space Grotesk",sans-serif;white-space:nowrap}
+.certs .w span{color:#b07d00}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl time{font:600 14px "Space Grotesk",sans-serif;color:var(--pk2);padding-top:2px}
+.tl b{display:block}
+.tl small{color:var(--mute);font-size:14px}
+footer{background:var(--soft);color:var(--mute);text-align:center}
+footer .band{padding-top:8px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+footer .row a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:3px;background:var(--b1);color:#5b3a4f;text-decoration:none;font:600 14px "Space Grotesk","Noto Sans KR",sans-serif}
+footer p{margin:0}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>SEONHYE LEE</b><a href="#about">소개</a><a href="#skills">기술</a><a href="#projects">프로젝트</a><a href="#certs">자격증·수상</a><a href="#history">경험</a><a href="#contact">연락처</a></div></nav>
+
+<header id="top" class="band">
+<div class="wrap">
+ <div class="name">Seonhye Lee</div>
+ <div class="role">Backend Developer · Java / Spring Boot / PostgreSQL</div>
+ <h1>요구사항을 꼼꼼하게 읽고,<br>과정을 촘촘하게 설계하는 개발자입니다.</h1>
+ <p>무엇을 만들지 먼저 정리하고, 어떻게 만들지 설계한 뒤 구현합니다. 학과 키오스크와 AI 일기 서비스를 백엔드로 개발해 배포·운영까지 맡았고, 두 프로젝트 모두 교내 대회에서 수상했습니다.</p>
+ <div class="cta"><a class="on" href="#projects">프로젝트 보기</a><a href="https://github.com/lseonhye">GitHub</a><a href="https://app.notion.com/p/SEONHYE-LEE-4136b159f4388072a91eeb0a9bac50ff">Notion 포트폴리오</a></div>
+ <svg class="hero" viewBox="0 0 560 400" role="img" aria-label="요구사항 정리에서 API 설계, 서비스 구현, 배포로 이어지는 작업 흐름 그림">
+  <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fdeef7"/></linearGradient></defs>
+  <rect x="40" y="56" width="190" height="250" rx="8" fill="#bcbcf2" opacity=".35" transform="translate(10 10)"/>
+  <rect x="40" y="56" width="190" height="250" rx="8" fill="url(#pg)"/>
+  <rect x="40" y="56" width="190" height="40" rx="8" fill="#ffffff"/>
+  <text x="58" y="82" font-family="Noto Sans KR" font-weight="700" font-size="16" fill="#e277b0">요구사항 명세</text>
+  <g font-family="Noto Sans KR" font-size="13" fill="#2a2f45">
+   <rect x="58" y="112" width="16" height="16" rx="3" fill="#e277b0"/><path d="M61 120l4 4 7-8" stroke="#fff" stroke-width="2.4" fill="none"/><text x="84" y="125">관리자</text>
+   <rect x="58" y="146" width="16" height="16" rx="3" fill="#e277b0"/><path d="M61 154l4 4 7-8" stroke="#fff" stroke-width="2.4" fill="none"/><text x="84" y="159">일반 사용자</text>
+   <rect x="58" y="180" width="16" height="16" rx="3" fill="#e277b0"/><path d="M61 188l4 4 7-8" stroke="#fff" stroke-width="2.4" fill="none"/><text x="84" y="193">비로그인 사용자</text>
+   <rect x="58" y="214" width="16" height="16" rx="3" fill="none" stroke="#e277b0" stroke-width="2"/><text x="84" y="227">예외 · 엣지 케이스</text>
+  </g>
+  <rect x="58" y="252" width="150" height="7" rx="3" fill="#f7c1e3"/><rect x="58" y="268" width="118" height="7" rx="3" fill="#f7c1e3"/><rect x="58" y="284" width="134" height="7" rx="3" fill="#f7c1e3"/>
+  <path d="M240 180 C 280 180, 280 110, 318 110" stroke="#ff9acc" stroke-width="3" fill="none"/>
+  <path d="M240 180 C 280 180, 280 200, 318 200" stroke="#ff9acc" stroke-width="3" fill="none"/>
+  <path d="M240 180 C 280 180, 280 290, 318 290" stroke="#ff9acc" stroke-width="3" fill="none"/>
+  <circle cx="240" cy="180" r="6" fill="#ff9acc"/>
+  <g font-family="Space Grotesk, Noto Sans KR" font-size="14">
+   <rect x="318" y="86" width="200" height="48" rx="6" fill="#bcbcf2"/><rect x="318" y="86" width="200" height="48" rx="6" fill="none" stroke="#a3a3e6"/>
+   <text x="334" y="108" fill="#33335e" font-weight="600">main-service</text><text x="334" y="125" fill="#4b4b7a" font-size="12">동영상 · 재생목록</text>
+   <rect x="318" y="176" width="200" height="48" rx="6" fill="#bcbcf2"/><rect x="318" y="176" width="200" height="48" rx="6" fill="none" stroke="#a3a3e6"/>
+   <text x="334" y="198" fill="#33335e" font-weight="600">place-service</text><text x="334" y="215" fill="#4b4b7a" font-size="12">공간 예약</text>
+   <rect x="318" y="266" width="200" height="48" rx="6" fill="#bcbcf2"/><rect x="318" y="266" width="200" height="48" rx="6" fill="none" stroke="#a3a3e6"/>
+   <text x="334" y="288" fill="#33335e" font-weight="600">aiary-backend</text><text x="334" y="305" fill="#4b4b7a" font-size="12">AI 일기 · SSE 채팅</text>
+  </g>
+  <ellipse cx="418" cy="352" rx="60" ry="10" fill="#ffffff"/><rect x="358" y="352" width="120" height="30" fill="#ffffff"/><ellipse cx="418" cy="382" rx="60" ry="10" fill="#f6e4f2"/><ellipse cx="418" cy="352" rx="60" ry="10" fill="#fff7fb" stroke="#f7c1e3"/>
+  <text x="418" y="374" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="13" fill="#e277b0">PostgreSQL</text>
+  <path d="M418 314v26" stroke="#a3a3e6" stroke-width="2" stroke-dasharray="4 4"/>
+  
+ </svg>
+</div>
+<svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 240 10, 480 10, 720 55 S 1200 110, 1440 40 V110 H0Z" fill="var(--bg)" opacity=".55"/><path d="M0 80 C 300 30, 560 120, 860 70 S 1260 40, 1440 75 V110 H0Z" fill="var(--bg)"/></svg>
+</header>
+<section class="band" style="padding-block:0"><div class="wrap"><div class="facts">
+ <div><b>2</b><span>교내 대회 3등 수상</span></div>
+ <div><b>3</b><span>논문 (학술대회 2 · 졸업 1)</span></div>
+ <div><b>9</b><span>IT 자격증 최종 합격</span></div>
+ <div><b>3</b><span>인턴 · 현장실습</span></div>
+</div>
+</div></section>
+
+<section id="about" class="band"><div class="wrap">
+ <h2>소개</h2>
+ <p class="lead">AI 시대에 개발자가 무엇으로 차이를 만드는지에 대한 생각입니다.</p>
+ <div class="about">
+  <div>
+   <blockquote>이제 AI를 쓰지 않는 사람은 거의 없습니다. 차이는 AI를 쓰느냐가 아니라, 얼마나 잘 쓰느냐에서 납니다.</blockquote>
+   <p style="margin-top:20px">어느 시대든 새로운 기술은 있었고, 그 기술에 먼저 익숙해져 자기 일에 적용한 사람이 앞서 나갔습니다. AI도 같다고 생각합니다. 단순 반복 업무는 AI가 탁월하게 해내지만, 무엇을 만들지 정하고 과정을 설계하는 일은 여전히 사람의 몫입니다.</p>
+   <p>AI는 사람의 경험을 학습합니다. 그래서 저는 직접 써 보고 부딪혀 보는 다양한 경험을 중요하게 여깁니다. 그리고 AI든 사람이든 결과물은 계획의 밀도를 따라갑니다. 과정이 촘촘하면 결과도 촘촘해집니다.</p>
+  </div>
+  <div class="ways">
+   <div><b>요구사항부터</b><span>사용자별로 필요한 것을 먼저 정리합니다.<small>학과 키오스크에서 관리자 · 일반 사용자 · 비로그인 사용자 요구사항을 나눠 정리하고 API와 DB를 설계</small></span></div>
+   <div><b>과정을 설계</b><span>구현 전에 구조와 규칙을 세웁니다.<small>기능별로 서비스를 나눈 MSA 구조, 팀 컨벤션, 1년간 주간 회의 참여</small></span></div>
+   <div><b>글로 정리</b><span>배운 것과 한 일을 글로 남겨 공유합니다.<small>랩실 세미나 자료 정리·발표, 로봇 사용자 가이드 제작, 도서 우수 베타테스터·서평단</small></span></div>
+   <div><b>AI 활용</b><span>AI를 도구로 써서 더 빨리, 더 넓게 만듭니다.<small>OpenAI API로 일기 생성, UX Pilot으로 화면 설계, AWS AIF · AI-POT 1급 취득</small></span></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="skills" class="band zone"><div class="wrap">
+ <h2>기술 스택</h2>
+ <p class="lead">파란색은 프로젝트에서 주력으로 쓴 기술입니다.</p>
+ <div class="stack">
+  <section><h3>언어</h3><div class="chips"><span class="k">Java</span><span>Python</span><span>TypeScript</span><span>SQL</span></div></section>
+  <section><h3>프레임워크</h3><div class="chips"><span class="k">Spring Boot</span><span>Django</span><span>Svelte</span></div></section>
+  <section><h3>데이터베이스</h3><div class="chips"><span class="l">PostgreSQL</span><span>DataGrip</span></div></section>
+  <section><h3>인프라 · 배포</h3><div class="chips"><span>Docker</span><span>Linux</span><span>Render</span><span>AWS</span><span>Naver Cloud</span></div></section>
+  <section><h3>협업 · 도구</h3><div class="chips"><span>Git</span><span>GitHub</span><span>Gradle</span><span>Postman</span><span>Notion</span><span>IntelliJ</span></div></section>
+  <section><h3>AI</h3><div class="chips"><span class="k">OpenAI API</span><span>SSE 스트리밍</span><span>UX Pilot</span></div></section>
+ </div>
+</div></section>
+
+<section id="projects" class="band"><div class="wrap">
+ <h2>프로젝트</h2>
+ <p class="lead">자세한 설계 과정과 회고는 각 프로젝트의 노션 페이지에 정리했습니다.</p>
+ <div class="proj">
+  <article>
+   <div class="shot"><span class="fill">키오스크 메인 화면 캡처<br>(iceapple.wisoft.dev)</span></div>
+   <div class="body">
+    <h3>Iceapple · 학과 키오스크</h3>
+    <div class="meta"><span><b>2025.04 – 2025.12</b></span><span>산학협력 · 팀 프로젝트 <span class="fill">팀원 수</span></span><span><b>백엔드</b></span></div>
+    <p>모바일융합공학과 키오스크를 기능별 서비스로 나눠 만든 MSA 시스템입니다. 한 서비스에 문제가 생겨도 나머지는 계속 운영되도록 설계했습니다.</p>
+    <ul>
+     <li>관리자 · 일반 사용자 · 비로그인 사용자 요구사항을 정리하고 API와 DB 설계</li>
+     <li>Spring Boot · PostgreSQL로 동영상 서비스(main-service)와 공간 예약 서비스(place-service) 구현</li>
+     <li>대표 영상은 하나만 지정되도록 부분 유니크 인덱스와 CHECK 제약을 걸고, 재생 순서(weight) · 노출 기간 · 재생 속도를 DB에서 관리</li>
+     <li>Svelte 관리자 페이지 디자인, 랩실 서버 배포와 운영 중 서버 중단 대응</li>
+    </ul>
+    <span class="prize">오픈소스활용 SW경진대회 3등</span><span class="prize">한국HCI학회 학술대회 논문</span>
+    <div class="links"><a href="https://github.com/Team-iceapple">GitHub</a><a href="https://iceapple.wisoft.dev/">서비스</a><a href="https://app.notion.com/p/42e6b159f43880f6b18bc466ac55560e">노션 상세</a></div>
+   </div>
+  </article>
+  <article>
+   <div class="shot"><span class="fill">Aiary 채팅 · 일기 화면 캡처</span></div>
+   <div class="body">
+    <h3>Aiary · AI 자동 일기 생성 서비스</h3>
+    <div class="meta"><span><b>2025 캡스톤 디자인</b></span><span>팀 프로젝트 <span class="fill">팀원 수</span></span><span><b>백엔드</b></span></div>
+    <p>바쁜 일상에서 감정을 기록하기 어려운 사람을 위해, AI와 나눈 대화를 바탕으로 일기를 대신 써 주고 감정을 분석해 주는 서비스입니다.</p>
+    <ul>
+     <li>서비스 기획부터 요구사항 · API 설계까지 주도</li>
+     <li>Spring Boot · PostgreSQL 백엔드 구현, OpenAI API와 프롬프트 연동</li>
+     <li>GPT 응답이 느린 문제를 SSE 스트리밍으로 해결해 채팅 응답을 실시간으로 전달</li>
+     <li>UX Pilot으로 화면 설계, 백엔드와 DB를 Render에 배포</li>
+    </ul>
+    <span class="prize">정보기술대학 작품전시 3등</span><span class="prize">졸업논문</span>
+    <div class="links"><a href="https://github.com/Capstone-Aiary">GitHub</a><a href="https://app.notion.com/p/4326b159f438805eaa77c8f36cbb4668">노션 상세</a></div>
+   </div>
+  </article>
+ </div>
+ <div class="mini">
+  <section><h3>WiSoft 랩실 키오스크</h3><p>Spring Boot로 구현한 연구실 키오스크 서비스(lab-service). <span class="fill">한 줄 소개와 내 역할</span></p><div class="links" style="margin-top:10px"><a href="https://github.com/Team-iceapple/lab-service">GitHub</a><a href="https://app.notion.com/p/4326b159f4388030adeed44b42c541d2">노션 상세</a></div></section>
+  <section><h3>UCSI 대학교 수강신청 기능</h3><p>말레이시아 현장실습. Django · PostgreSQL로 DB와 백엔드를 구현하고 AI 모델과 연동하는 API 개발.</p></section>
+  <section><h3>개인 프로젝트</h3><p><span class="fill">준비 중인 백엔드 · 데이터분석 미니 프로젝트</span></p></section>
+ </div>
+</div></section>
+
+<section id="certs" class="band zone"><div class="wrap grid2">
+ <div>
+  <h2>자격증</h2>
+  <p class="lead">노란 날짜는 필기 합격, 실기 준비 중인 자격증입니다.</p>
+  <div class="certs">
+   <div><b>정보처리기사</b><span>2026.09</span></div>
+   <div><b>SQLD</b><span>2026.09</span></div>
+   <div><b>ADsP 데이터분석준전문가</b><span>2026.03</span></div>
+   <div><b>리눅스마스터 2급</b><span>2026.10</span></div>
+   <div><b>AWS Certified Cloud Practitioner</b><span>2026.02</span></div>
+   <div><b>AWS Certified AI Practitioner</b><span>2026.06</span></div>
+   <div><b>코딩활용능력 1급</b><span>2026.08</span></div>
+   <div><b>AI-POT 1급</b><span>2026.07</span></div>
+   <div><b>AI 상식</b><span>2026.07</span></div>
+   <div><b>한국사능력검정시험 3급</b><span>2026.10</span></div>
+   <div class="w"><b>빅데이터분석기사</b><span>필기 2026.09</span></div>
+   <div class="w"><b>프로그래밍기능사</b><span>필기 2026.09</span></div>
+   <div class="w"><b>컴퓨터활용능력 2급</b><span>필기 2026.10</span></div>
+  </div>
+ </div>
+ <div>
+  <h2>수상 · 논문</h2>
+  <p class="lead">프로젝트를 결과와 글로 남긴 기록입니다.</p>
+  <ul class="tl">
+   <li><time>2025.11</time><span><b>소중한 오픈소스활용 SW경진대회 3등</b><small>Iceapple 학과 키오스크</small></span></li>
+   <li><time>2025.12</time><span><b>정보기술대학 작품전시 3등</b><small>캡스톤 프로젝트 Aiary</small></span></li>
+   <li><time>2025.11</time><span><b>대한전자공학회 추계학술대회 논문</b><small>초소형 링 하이브리드 커플러: EM 시뮬레이션으로 면적 약 80% 축소</small></span></li>
+   <li><time>2025.12</time><span><b>졸업논문</b><small>대형 언어 모델 기반의 사용자 자동 일기 생성 시스템 설계 및 구현</small></span></li>
+   <li><time>2026.01</time><span><b>한국HCI학회 학술대회 논문</b><small>MSA를 도입한 확장성과 유연성을 갖춘 인터랙티브 키오스크 시스템</small></span></li>
+  </ul>
+ </div>
+</div></section>
+
+<section id="history" class="band"><div class="wrap grid2">
+ <div>
+  <h2>경험</h2>
+  <p class="lead">인턴 · 교육 · 교내 활동</p>
+  <ul class="tl">
+   <li><time>2025.08</time><span><b>(주)테크앤 인턴</b><small>Puppy Pi 로봇 ROS1 · Python 예제 실습, 노션 사용자 가이드 제작</small></span></li>
+   <li><time>2025.02</time><span><b>말레이시아 현장실습</b><small>UCSI 대학교 수강신청 기능 백엔드 개발 (Django · PostgreSQL)</small></span></li>
+   <li><time>2025.01</time><span><b>(주)애드소닉 인턴</b><small>회로 검사, 인증 회로도 · 회로 디자인 과정 확인</small></span></li>
+   <li><time>2025.09</time><span><b>AWS 클라우드 실무 특강 수료</b></span></li>
+   <li><time>2025.07</time><span><b>네이버 클라우드 실무 특강 수료</b></span></li>
+  </ul>
+ </div>
+ <div>
+  <h2 style="visibility:hidden" aria-hidden="true">.</h2>
+  <p class="lead">학교 · 대외 활동</p>
+  <ul class="tl">
+   <li><time>2024.12</time><span><b>WiSoft 연구실</b><small>주 2~3회 개발 세미나 정리 · 발표 (디자인 패턴, Java, 네트워크, Git, Svelte, MVC)</small></span></li>
+   <li><time>2025.03</time><span><b>SW중심대학 소중한 봉사단 임원</b><small>초 · 중학교 SW 교육 봉사, 일정 조율과 교사 연락 담당</small></span></li>
+   <li><time>2026</time><span><b>IT 도서 우수 베타테스터 · 우수 서평단</b><small>SQLD · ADsP · DAsP 도서 출간 전 검수, 자격증 도서 서평 작성</small></span></li>
+   <li><time>2026.02</time><span><b>국립한밭대학교 모바일융합공학과 졸업</b><small>특화융합전공 반도체회로설계융합 수료</small></span></li>
+  </ul>
+ </div>
+</div></section>
+
+<footer id="contact"><svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" style="background:var(--bg)"><path d="M0 50 C 240 100, 520 100, 760 55 S 1220 0, 1440 60 V110 H0Z" fill="var(--soft)" opacity=".55"/><path d="M0 40 C 320 90, 600 0, 900 45 S 1280 90, 1440 35 V110 H0Z" fill="var(--soft)"/></svg><div class="band"><div class="wrap">
+ <h2>Contact</h2>
+ <p>함께 일할 기회를 기다리고 있습니다.</p>
+ <div class="row">
+  <a href="mailto:sh133726@naver.com">Email · sh133726@naver.com</a>
+  <a href="https://github.com/lseonhye">GitHub</a>
+  <a href="https://velog.io/@seonhye/posts">Velog</a>
+  <a href="https://lseonhye.tistory.com/">Tistory</a>
+  <a href="https://instagram.com/_seonhy">Instagram</a>
+ </div>
+ <p class="note">노란 점선 칸은 직접 채워 넣을 자리입니다.</p>
+ <div class="name" style="font-size:18px;margin-top:22px">Seonhye</div>
+</div></div></footer>
+</body>
+</html>
