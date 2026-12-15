@@ -141,8 +141,6 @@ nav a:hover{color:var(--ink)}
 .list{list-style:none;margin:0;padding:6px 22px;background:var(--box);border:1px solid var(--line);border-radius:20px}
 .list li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .list li:last-child{border-bottom:0}
-.list li.core b{color:var(--sky);font-weight:700}
-.cnote{margin:10px 4px 0;font-size:13px;color:var(--mute)}
 .list time{color:var(--sky);font-weight:500;font-size:13px;padding-top:3px}
 .list b{display:block;font-weight:500}
 .list small{display:block;color:var(--mute);font-size:13px}
@@ -307,7 +305,7 @@ footer p{color:var(--mute)}
     <tr><th>구분</th><td>산학연계 캡스톤디자인 · 기업 멘토링</td></tr>
     <tr><th>팀</th><td>2명 (백엔드 1, 프론트엔드 1)</td></tr>
     <tr><th>담당</th><td>기획, 요구사항 · API · DB 설계, 백엔드 구현, 배포</td></tr>
-    <tr><th>기술</th><td>Spring Boot, Spring Security · JWT, PostgreSQL, OpenAI API, SSE, Render</td></tr>
+    <tr><th>기술</th><td>Spring Boot, Spring Security · JWT, PostgreSQL, OpenAI API, SSE, Docker(로컬 DB), Render</td></tr>
     <tr><th>성과</th><td>정보기술대학 작품전시 3등 · 졸업논문</td></tr>
    </table>
   </div>
@@ -337,12 +335,12 @@ footer p{color:var(--mute)}
 
   <h4 class="sub">DB 설계</h4>
   <div class="db">
-   <div class="erd"><img src="images/e-aiary.jpg" alt="Aiary ERD: users, chat_thread, chat_message, diary 테이블" loading="lazy"></div>
+   <div class="erd"><img src="images/e-aiary.jpg?v=2" alt="Aiary ERD: users, chat_thread, chat_message, diary 테이블" loading="lazy"></div>
    <ul>
-    <li><b>chat_thread</b> 1 : N <b>chat_message</b>, <b>chat_thread</b> 1 : 1 <b>diary</b> (thread_id로 연결)</li>
+    <li><b>chat_thread</b> 1 : N <b>chat_message</b>, <b>diary</b>는 thread_id로 대화 스레드에 연결</li>
     <li><b>diary</b>에 요약, 감정(JSONB), 대표 감정, 종합 기분 지수, 추천 문구, 분석 시각 저장</li>
-    <li><b>chat_message</b>에 토큰 수와 생성 상태(진행 중 · 완료 · 오류)를 남겨 비용과 실패 추적</li>
-    <li><b>users</b>는 인증 전용, 사용자별 스레드 · 일기는 JWT로 구분</li>
+    <li><b>chat_message</b>는 role로 사용자 · AI 발화를 구분하고, 스레드별로 시간순 조회</li>
+    <li><b>users</b>는 JWT 로그인용: user_name 중복 불가, 비밀번호는 BCrypt 해시로 저장</li>
    </ul>
   </div>
   <h4 class="sub">졸업논문</h4>
@@ -352,7 +350,6 @@ footer p{color:var(--mute)}
     <li><b>대형 언어 모델 기반의 사용자 맞춤형 자동 일기 생성 시스템 설계 및 구현</b> (2025.12, 공동저자 3명 중 2저자)</li>
     <li>상담가 · 분석가 두 역할의 프롬프트를 설계하고, 일기 본문과 6가지 감정 점수를 한 번의 호출로 받아 API 비용과 응답 지연을 줄임</li>
     <li>JSON으로만 답하게 제한하고, 서문이나 코드 블록이 섞인 응답은 파서에서 정리한 뒤 ObjectMapper로 DTO에 매핑</li>
-    <li>메시지별 token_count를 기록해 API 비용과 컨텍스트 길이를 관리</li>
     <li>SSE로 답변을 토큰 단위로 스트리밍해, 앱의 낙관적 업데이트와 함께 체감 대기 시간을 줄임</li>
    </ul>
   </div>
@@ -410,7 +407,7 @@ footer p{color:var(--mute)}
 
  <h4 class="sub" style="margin-top:64px">그 밖의 프로젝트</h4>
  <div class="mini">
-  <div class="card"><h3>연구실 출석 체크 · 데이터베이스2 수업</h3><div class="in"><p>2025.03 – 06 · 2명. 입실 · 퇴실 기록과 하루 학습 기록, 하루 총 공부 시간 계산, 전날 미출석 자동 결석 처리. "사용자와 날짜 조합 중복 불가" 같은 규칙을 DB로 설계했습니다. AWS Lightsail에 배포해 동작을 확인했고, 지금은 운영을 중지했습니다.</p><div class="chips" style="margin-top:10px"><span>Spring Boot</span><span>JdbcTemplate</span><span>JWT</span><span>PostgreSQL</span><span>AWS Lightsail 배포</span></div><div class="links" style="margin-top:12px"><a href="https://github.com/lseonhye/attendance" target="_blank" rel="noopener noreferrer">GitHub · attendance</a></div></div></div>
+  <div class="card"><h3>연구실 출석 체크 · 데이터베이스2 수업</h3><div class="in"><p>2025.03 – 06 · 2명. 입실 · 퇴실 기록과 하루 학습 기록, 하루 총 공부 시간 계산, 전날 미출석 자동 결석 처리. "사용자와 날짜 조합 중복 불가" 같은 규칙을 DB로 설계했습니다. GitHub Actions로 main에 푸시하면 jar 빌드 → SSH로 AWS 서버 업로드 → 실행까지 자동 배포되게 만들었고, 동작 확인 후 지금은 운영을 중지했습니다.</p><div class="chips" style="margin-top:10px"><span>Spring Boot</span><span>JdbcTemplate</span><span>JWT</span><span>PostgreSQL</span><span>AWS Lightsail 배포</span><span>GitHub Actions CI/CD</span></div><div class="links" style="margin-top:12px"><a href="https://github.com/lseonhye/attendance" target="_blank" rel="noopener noreferrer">GitHub · attendance</a></div></div></div>
   <div class="card"><h3>UCSI 대학교 강의실 배정 · 말레이시아 현장실습</h3><div class="in"><p>2025.02 – 03 · 6명. AI 모델로 강의실과 시간표를 최적 배정해 보여 주는 서비스의 백엔드를 맡아, 엑셀 데이터를 DB에 넣고 API를 만들었으며, Dockerfile과 docker-compose로 실행 환경을 구성했습니다. 첫 개발 프로젝트였고 프론트엔드와 연결하지 못한 채 끝났지만, 이때 부족했던 점을 많이 배웠습니다.</p><div class="chips" style="margin-top:10px"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>pandas</span><span>Docker</span></div><div class="links" style="margin-top:12px"><a href="https://github.com/lseonhye/my_classroom_project" target="_blank" rel="noopener noreferrer">GitHub · 내 작업</a><a href="https://github.com/HBNU-SWUNIV/overseas-internship25-sw-team2" target="_blank" rel="noopener noreferrer">GitHub · 팀 저장소</a></div></div></div>
  </div>
 </div></section>
