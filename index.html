@@ -244,18 +244,18 @@ footer p{color:var(--mute)}
     <tr><th>팀</th><td>6명</td></tr>
     <tr><th>담당</th><td>동영상 서비스(main-service) 설계 · 개발 · 배포 단독, 공간 예약 서비스(place-service) 공동 개발</td></tr>
     <tr><th>기술</th><td>Java 21, Spring Boot 3, JdbcTemplate, PostgreSQL, Linux 서버</td></tr>
-    <tr><th>구조</th><td>API Gateway(Express) + 서비스별 DB, Svelte 관리자 페이지, Docker · GitHub Actions 배포</td></tr>
+    <tr><th>구조</th><td>API Gateway(Express) + 서비스별 DB, Svelte 관리자 페이지, Docker · GitHub Actions 배포 (팀 구성)</td></tr>
     <tr><th>성과</th><td>오픈소스활용 SW경진대회 3등 · 한국HCI학회 학술대회 논문 (공동저자)</td></tr>
    </table>
   </div>
-  <p class="lead">종이 안내물을 대신하는 학과 키오스크입니다. 홍보 영상 · 공지 · 공간 예약 · 졸업작품 · 인증을 각각 독립된 서비스와 DB로 나누고 API Gateway로 묶은 MSA 구조입니다. 서비스별 DB와 배포 환경을 분리해 서비스 간 장애 전파를 줄이고, 서비스마다 독립적으로 개발 · 배포할 수 있게 설계했습니다 (팀 설계). 서비스마다 Docker 컨테이너로 따로 빌드 · 배포합니다. 저는 홈 화면 홍보 영상을 관리하는 동영상 서비스를 혼자 맡아 실제 서버에서 운영했습니다 (커밋 47개 중 45개, 이슈 · PR 30건).</p>
+  <p class="lead">종이 안내물을 대신하는 학과 키오스크입니다. 홍보 영상 · 공지 · 공간 예약 · 졸업작품 · 인증을 각각 독립된 서비스와 DB로 나누고 API Gateway로 묶은 MSA 구조입니다. 서비스별 DB와 배포 환경을 분리해 서비스 간 장애 전파를 줄이고, 서비스마다 독립적으로 개발 · 배포할 수 있게 설계했습니다 (팀 설계). 저는 홈 화면 홍보 영상을 관리하는 동영상 서비스를 혼자 맡아 연구실 서버에 직접 배포하고 운영했습니다 (커밋 47개 중 45개, 이슈 · PR 30건).</p>
 
   <h4 class="sub">맡은 일</h4>
   <div class="do">
    <div><b>요구사항 정리</b><p>프로젝트 기간 내내 주간 회의에 참여하며 관리자(조교) · 일반 · 비로그인 사용자로 기능을 나누고 API와 DB 설계. 사용자 설문조사를 직접 진행해 결과를 논문에 반영</p></div>
    <div><b>동영상 관리 API</b><p>영상 업로드 · 순서 변경 · 활성화 · 재생 속도 관리. 엔드포인트 4개를 부분 수정 PATCH 하나로 통합</p></div>
    <div><b>공간 예약 서비스</b><p>학번 · 연락처가 담긴 예약 정보라 사용자 유형별로 접근 범위를 나눔. 예약 비밀번호는 BCrypt 해시로 저장하고 DB를 직접 조회해 원문이 남지 않는지 확인. 관리자 공간(회의실) 관리 API 구현</p></div>
-   <div><b>배포 · 운영</b><p>Docker 컨테이너로 연구실 서버에 배포하고 DB 접속 정보와 업로드 경로를 환경변수로 분리. 운영 중 서버 중단 대응</p></div>
+   <div><b>배포 · 운영</b><p>연구실 Linux 서버에서 Gradle로 빌드한 jar를 nohup으로 실행해 배포 · 재배포. DB 접속 정보와 업로드 경로는 .env와 실행 스크립트(run.sh)로 분리</p></div>
   </div>
 
   <h4 class="sub">문제 해결</h4>
@@ -270,6 +270,10 @@ footer p{color:var(--mute)}
   <div class="fix"><h5>대표 영상과 재생 순서, 두 규칙이 엉킴</h5><dl>
    <dt>문제</dt><dd>대표 영상 1개 규칙과 재생 순서 규칙이 따로 있어 예외 처리가 계속 늘어남</dd>
    <dt>해결</dt><dd>"활성 영상 중 순서가 가장 앞인 것이 첫 재생"으로 개념을 하나로 합치고, 기존 데이터는 ROW_NUMBER로 다시 번호를 매김. API 형식은 유지해 프론트 영향 없음</dd>
+  </dl></div>
+  <div class="fix"><h5>재배포 뒤 서버가 뜨지 않음</h5><dl>
+   <dt>문제</dt><dd>코드를 반영해 재배포했더니 애플리케이션이 시작되지 않고 서비스가 멈춤</dd>
+   <dt>해결</dt><dd>로그에서 설정값을 찾지 못한다는 오류를 확인하고, 업로드 경로 환경변수가 등록되지 않은 것이 원인임을 찾음. 환경변수를 .env 파일로 모으고 실행 스크립트가 읽어 오게 정리한 뒤, 프로세스 · 포트 · 로그로 정상 기동을 확인</dd>
   </dl></div>
 
   <h4 class="sub">DB 설계</h4>
@@ -289,7 +293,7 @@ footer p{color:var(--mute)}
     <li><b>한국HCI학회 학술대회 2026</b> 발표 (공동저자, 10명 중 5저자)</li>
     <li>API Gateway를 단일 진입점으로 두고 라우팅 · 인증 · 에러 처리를 모음</li>
     <li>서비스마다 DB를 분리해 한 서비스의 장애가 다른 서비스로 번지지 않게 함</li>
-    <li>GitHub Actions와 Docker로 서비스 단위 빌드 · 배포</li>
+    <li>GitHub Actions와 Docker로 서비스 단위 빌드 · 배포 (팀 구성)</li>
     <li>기능을 추가해도 전체 재배포가 필요 없어 유지보수가 쉬워짐</li>
    </ul>
   </div>
@@ -449,7 +453,6 @@ footer p{color:var(--mute)}
     <li><time>2024.12</time><span><b><a href="https://www.wisoft.dev/" target="_blank" rel="noopener noreferrer">WiSoft 연구실</a></b><small>주 2~3회 개발 세미나 정리 · 발표</small></span></li>
     <li><time>2025.03</time><span><b>SW중심대학 소중한 봉사단 임원</b><small>초 · 중학교 블록코딩 · VR/AR · 사물인터넷 교육 봉사, 일정 조율과 교사 연락 담당</small></span></li>
     <li><time>2026</time><span><b>IT 도서 우수 베타테스터 · 우수 서평단</b><small>이기적 · 시나공 SQLD, ADsP, DAsP 도서 출간 전 검수<br>SQLD, 프로그래밍기능사, 정보보안기사, 빅데이터분석기사, 컴퓨터활용능력 도서 서평 작성</small></span></li>
-    <li><time>2026.07</time><span><b>이기적 컴퓨터활용능력 올인원 3기 리뷰단</b><small>인스타그램 릴스 · 블로그 · 온라인 서점에 도서 리뷰 게시</small></span></li>
    </ul>
   </div>
  </div>
@@ -461,7 +464,6 @@ footer p{color:var(--mute)}
   <div>
    <h4 class="sub" style="margin-top:0">자격증</h4>
    <ul class="list">
-    <li><time>2021.04</time><span><b>자동차운전면허 2종 보통</b></span></li>
     <li><time>2026.02</time><span><b>AWS Certified Cloud Practitioner</b></span></li>
     <li><time>2026.03</time><span><b>ADsP 데이터분석준전문가</b></span></li>
     <li><time>2026.06</time><span><b>AWS Certified AI Practitioner</b></span></li>
