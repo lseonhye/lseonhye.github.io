@@ -12,8 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15181d);--soft:light-dark(#f5f9fd,#1a1f26);--ink:light-dark(#2b2f36,#eef1f5);--mute:light-dark(#727985,#a9b0bb);--sky:light-dark(#4f86c0,#9cc4ee);--sky2:light-dark(#dcebf8,#233142);--pink:light-dark(#f7dbe5,#3a2731);--pink2:light-dark(#d97fa0,#f0a9c3);--line:light-dark(#e9edf2,#2b313a);--box:light-dark(#ffffff,#1b2027)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:#ffffff;--soft:#f5f9fd;--ink:#2b2f36;--mute:#727985;--sky:#4f86c0;--sky2:#dcebf8;--pink:#f7dbe5;--pink2:#d97fa0;--line:#e9edf2;--box:#ffffff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -160,7 +159,7 @@ footer p{color:var(--mute)}
 .poster img{width:100%;height:100%;object-fit:contain}
 .gal2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:700px){.gal2{grid-template-columns:minmax(0,1fr)}}
-.gal5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.gal5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
 @media(max-width:860px){.gal5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gal5 figure{margin:0}
 .gal5 .c{aspect-ratio:3/4;border-radius:14px;background:#fff;border:1px solid var(--line);overflow:hidden}
@@ -196,7 +195,7 @@ footer p{color:var(--mute)}
 </div>
 <div class="wrap"><div class="stats">
  <a href="#history"><b>3</b><span>인턴 · 현장실습</span></a>
- <a href="#certs"><b>12</b><span>자격증 최종 합격</span></a>
+ <a href="#certs"><b>13</b><span>자격증 최종 합격</span></a>
  <a href="#certs"><b>3</b><span>논문 (학회 2 · 졸업 1)</span></a>
  <a href="#certs"><b>2</b><span>교내 대회 수상</span></a>
  <a href="#projects"><b>4</b><span>직접 배포한 서비스<small><i>운영 중</i> 학과 키오스크 · 연구실 사이트</small><small><i>배포 후 중지</i> Aiary · 출석 체크</small></span></a>
@@ -499,6 +498,7 @@ footer p{color:var(--mute)}
   <figure><div class="c"><img src="images/c-volunteer.jpg" alt="소중한 봉사단 4기 수료증" loading="lazy"></div><figcaption>SW 교육 봉사단 수료</figcaption></figure>
   <figure><div class="c"><img src="images/c-naver.jpg" alt="네이버클라우드 아카데미 1기 수료증" loading="lazy"></div><figcaption>네이버클라우드 아카데미</figcaption></figure>
   <figure><div class="c"><img src="images/c-aws.jpg" alt="AWS Cloud Practitioner Essentials 수료증" loading="lazy"></div><figcaption>AWS Cloud Practitioner Essentials</figcaption></figure>
+  <figure><div class="c"><img src="images/c-ucsi.jpg" alt="말레이시아 UCSI 2주 글로벌 인턴십 프로그램 수료증" loading="lazy"></div><figcaption>말레이시아 UCSI 글로벌 인턴십</figcaption></figure>
  </div>
 </div></section>
 
