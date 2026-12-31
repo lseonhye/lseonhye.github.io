@@ -3,16 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이선혜 | Backend Developer 포트폴리오</title>
-<meta name="description" content="이선혜의 백엔드 개발자 포트폴리오입니다. Java · Spring Boot · PostgreSQL 기반 프로젝트와 AI 서비스 개발 경험을 소개합니다.">
-<meta property="og:title" content="이선혜 | Backend Developer">
-<meta property="og:description" content="Java · Spring Boot · PostgreSQL 기반 백엔드 개발 포트폴리오">
+<title>이선혜 | 백엔드 · 응용SW 개발자 포트폴리오</title>
+<meta name="description" content="이선혜의 백엔드 · 응용SW 개발자 포트폴리오입니다. Java · Spring Boot · PostgreSQL 기반 프로젝트와 AI 서비스 개발 경험을 소개합니다.">
+<meta property="og:title" content="이선혜 | 백엔드 · 응용SW 개발자">
+<meta property="og:description" content="Java · Spring Boot · PostgreSQL 기반 백엔드 · 응용SW 개발 포트폴리오">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <style>
-:root{color-scheme:only light;--bg:#ffffff;--soft:#f5f9fd;--ink:#2b2f36;--mute:#5d6470;--sky:#4f86c0;--sky2:#dcebf8;--pink:#f7dbe5;--pink2:#d97fa0;--line:#e9edf2;--box:#ffffff}
+:root{color-scheme:light;--bg:#ffffff;--soft:#f5f9fd;--ink:#2b2f36;--mute:#5d6470;--sky:#4f86c0;--sky2:#dcebf8;--pink:#f7dbe5;--pink2:#d97fa0;--line:#e9edf2;--box:#ffffff}
+html[data-theme="dark"]{color-scheme:dark;--bg:#15181d;--soft:#1c2027;--ink:#e7e9ed;--mute:#aab1bc;--sky:#7fb0e3;--sky2:#233a52;--pink:#4a2b39;--pink2:#e89cb8;--line:#2d323b;--box:#1f232a}
+.theme{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;margin-left:6px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--box);color:var(--ink);font:500 13px "Noto Sans KR",sans-serif;cursor:pointer}
+.theme:hover{border-color:var(--sky)}
+.theme:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media(max-width:600px){.theme{order:-1;margin-left:0;margin-right:6px}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -185,11 +191,11 @@ footer p{color:var(--mute)}
 .more summary::after{content:"＋";margin-left:8px;color:var(--sky)}
 .more[open] summary::after{content:"－"}
 .more[open] summary{margin-bottom:12px}
-@media print{nav,.btns{display:none!important}body{background:#fff}section,header{padding-top:24px!important;padding-bottom:24px!important}.proj,.card,.list,.db,.do>div,.mini .card,.blog,.stats a{break-inside:avoid}h2,h3,h4{break-after:avoid}a{text-decoration:none}}
+@media print{html[data-theme="dark"]{color-scheme:light;--bg:#ffffff;--soft:#f5f9fd;--ink:#2b2f36;--mute:#5d6470;--sky:#4f86c0;--sky2:#dcebf8;--pink:#f7dbe5;--pink2:#d97fa0;--line:#e9edf2;--box:#ffffff}nav,.btns{display:none!important}body{background:#fff}section,header{padding-top:24px!important;padding-bottom:24px!important}.proj,.card,.list,.db,.do>div,.mini .card,.blog,.stats a{break-inside:avoid}h2,h3,h4{break-after:avoid}a{text-decoration:none}}
 </style>
 </head>
 <body>
-<nav aria-label="주요 메뉴"><div class="wrap"><b>Seonhye Lee</b><a href="#about">소개</a><a href="#skills">기술</a><a href="#projects">프로젝트</a><a href="#ai">AI 활용</a><a href="#history">활동</a><a href="#certs">자격증</a><a href="#contact">연락처</a></div></nav>
+<nav aria-label="주요 메뉴"><div class="wrap"><b>Seonhye Lee</b><a href="#about">소개</a><a href="#skills">기술</a><a href="#projects">프로젝트</a><a href="#ai">AI 활용</a><a href="#history">활동</a><a href="#certs">자격증</a><a href="#contact">연락처</a><button class="theme" type="button" aria-pressed="false">☾ 야간 모드</button></div></nav>
 
 <header id="top"><div class="wrap cover">
  <div>
@@ -537,6 +543,7 @@ footer p{color:var(--mute)}
  </div>
  <p class="bye">Thank you.</p>
 </div></footer>
+<script>(()=>{const b=document.querySelector(".theme"),r=document.documentElement;const show=()=>{const d=r.dataset.theme==="dark";b.textContent=d?"☀ 밝은 모드":"☾ 야간 모드";b.setAttribute("aria-pressed",d);b.setAttribute("aria-label",d?"밝은 모드로 바꾸기":"야간 모드로 바꾸기")};show();b.addEventListener("click",()=>{if(r.dataset.theme==="dark"){delete r.dataset.theme}else{r.dataset.theme="dark"}try{localStorage.setItem("theme",r.dataset.theme||"light")}catch(e){}show()})})()</script>
 <script>addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true))</script>
 </body>
 </html>
